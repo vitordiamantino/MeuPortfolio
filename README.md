@@ -1,41 +1,42 @@
-#  Vitor Diamantino – Portfólio Pessoal
+# Portfólio de Vitor Diamantino
 
-Bem-vindo ao meu portfólio pessoal! 🚀  
-Este projeto foi desenvolvido com o objetivo de apresentar minhas habilidades, projetos, experiências e trajetória profissional de forma moderna, interativa e responsiva.
+Site: https://vitor-portfolio-three.vercel.app
 
-## 📌 Sobre o Projeto
+Página única em HTML, CSS e JavaScript puros, sem build e sem dependências. O deploy é feito pela Vercel a cada push: a branch `main` vai para produção e as demais geram preview.
 
-Este portfólio foi construído utilizando:
+## Rodar localmente
 
-- ⚛️ **React.js** — Biblioteca JavaScript para construção de interfaces modernas;
-- 🎨 **Tailwind CSS** — Framework utilitário para estilização rápida e eficiente;
-- 💻 **JavaScript** — Linguagem principal do projeto;
-- 📱 **Responsivo** — Design adaptado para todos os dispositivos;
-- 🌐 **Deploy** — Em breve disponível online.
+Os arquivos usam caminhos absolutos (`/css`, `/js`, `/assets`), então sirva a pasta por HTTP:
 
-## 🧠 Funcionalidades
+```
+python -m http.server 4173
+```
 
-- Página inicial com apresentação pessoal;
-- Sessão de habilidades e tecnologias dominadas;
-- Galeria de projetos com links para repositórios e demonstrações;
-- Sessão de experiência e trajetória profissional;
-- Formulário de contato funcional (em breve);
-- Tema limpo, responsivo e com animações suaves.
+Depois abra http://127.0.0.1:4173.
 
-## 💼 Tecnologias Utilizadas
+## Estrutura
 
-| Tecnologia        | Descrição                                      |
-|-------------------|------------------------------------------------|
-| React.js          | Criação de componentes e gerenciamento da UI   |
-| Tailwind CSS      | Estilização rápida e personalizada              |
-| Vite              | Ferramenta para bundling e desenvolvimento     |
-| React Icons       | Biblioteca de ícones                           |
-| EmailJS (opcional)| Envio de e-mails via formulário de contato     |
+| Caminho | O quê |
+|---|---|
+| `index.html` | todo o conteúdo, em português |
+| `css/style.css` | tokens de cor (tema claro e escuro), tipografia, layout e movimento |
+| `js/script.js` | tema, idioma (tradução para inglês), menu e progresso de scroll |
+| `assets/fonts/` | fontes locais em woff2 (Bricolage Grotesque, Geist, JetBrains Mono, Caveat; licença OFL) |
+| `assets/projects/` | capas dos projetos em WebP |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | arquivos para buscadores e agentes de IA |
 
+## Como funciona
 
-## 📇 Informações Pessoais
-<a href = "mailto:vitorfdiamantino@gmail.com"><img loading="lazy" src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
-<a href="www.linkedin.com/in/vitor-ferreira-diamantino-065678300" target="_blank"><img loading="lazy" src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank"></a>
+- O texto em português fica no HTML. O inglês fica no dicionário `en` de `js/script.js`, ligado pelos atributos `data-i18n` e `data-i18n-html`.
+- O JavaScript calcula o progresso de scroll de cada seção e grava em variáveis CSS (`--grow`, `--x`, `--p`); o CSS faz o resto.
+- Sem JavaScript ou com movimento reduzido no sistema, todo o conteúdo aparece estático e o carrossel de projetos vira rolagem horizontal nativa.
 
+## Para editar
 
+- Projeto novo: copie um `<article class="pcard">` em `index.html` e acrescente a tradução em `en`.
+- Cores: bloco `:root` no início de `css/style.css`.
 
+## Contato
+
+- GitHub: https://github.com/vitordiamantino
+- LinkedIn: https://www.linkedin.com/in/vitor-diamantino-/

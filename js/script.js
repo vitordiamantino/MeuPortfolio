@@ -1,138 +1,185 @@
-const toggle = document.getElementById("theme-toggle");
+// Portfólio: tema, idioma, menu e narrativa de scroll.
+// O português mora no HTML (fonte única); aqui fica só a tradução para inglês.
 const root = document.documentElement;
-const skills = document.querySelectorAll(".skill-card");
-// Tema salvo
-const savedTheme = localStorage.getItem("theme");
-
-// Tema do sistema
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-if (savedTheme === "light" || (!savedTheme && !systemDark)) {
-    root.classList.add("light");
-    toggle.textContent = "☀️";
-}
-
-toggle.addEventListener("click", () => {
-    root.classList.toggle("light");
-    const isLight = root.classList.contains("light");
-    toggle.textContent = isLight ? "☀️" : "🌙";
-    localStorage.setItem("theme", isLight ? "light" : "dark");
-});
-// Animação de habilidades
-let index = 0;
-setInterval(() => {
-    skills.forEach(skill => skill.classList.remove("active"));
-    skills[index].classList.add("active");
-    index = (index + 1) % skills.length;
-}, 2000);
-// Animação do cursor
-const light = document.querySelector(".cursor-light");
-
-document.addEventListener("mousemove", (e) => {
-    light.style.top = `${e.clientY}px`;
-    light.style.left = `${e.clientX}px`;
-});
-
-// Tradução simples
-const langToggle = document.getElementById("lang-toggle");
-const translations = {
-    pt: {
-        heroTitle: "Vitor Diamantino",
-        heroSubtitle: "Dev Full Stack",
-        heroText: "Apaixonado por tecnologia, desenvolvimento e inovação. Possuo experiência profissonal, mas busco minha primeira oportunidade em TI.",
-        btnProjects: "Ver Projetos",
-        btnContact: "Contato",
-
-        skillsTitle: "Skills & Tecnologias",
-        projectsTitle: "Projetos",
-        experienceTitle: "Experiências",
-        contactTitle: "Contato",
-        footerText: "© 2026 — Desenvolvido por Vitor",
-        aboutMe: "Sobre mim",
-        textAboutMe1: "Sou estudante de Sistemas de Informação na FIAP School, com interesse em desenvolvimento e tecnologia. Ao longo da minha jornada acadêmica, participei de diversos projetos que me permitiram aplicar meus conhecimentos em lógica de programação, desenvolvimento web e análise de dados.",
-        textAboutMe2: "Estou em busca da minha primeira oportunidade como estagiário em TI, onde posso contribuir com minhas habilidades e aprender ainda mais.",
-
-        skilltextSQL: "Banco de dados, modelagem de dados e consultas.",
-        skilltextCSS: "Criação de layouts modernos, responsivos e animados.",
-        skilltextJS: "Lógica de programação, manipulação do DOM e interatividade.",
-        skilltextJava: "Programação orientada a objetos, desenvolvimento web e mobile.",
-        skilltextCsharp: "Desenvolvimento de aplicações desktop e web com .NET.",
-
-        projectsH31: "Projeto de Gerenciamento de Compras",
-        projectText1: "Aplicação web para gerenciar compras, com funcionalidades de adicionar, editar e remover itens.",
-        projectsH32: "Projeto Acadêmico",
-        projectText2: "Aplicação desenvolvida para aplicar conceitos de sistemas.",
-
-        exH31: "Estágio em TI — FIAP School - 2024",
-        exText1: "Apoio no desenvolvimento de projetos internos e manutenção de sistemas.",
-        exH32: "HS Prevent - Auxiliar a Prevenção a Fraudes - 2025",
-        exText2: "Análise de dados e identificação de padrões de fraude.",
-    },
-
-    en: {
-        heroTitle: "Vitor Diamantino",
-        heroSubtitle: "Dev Full Stack",
-        heroText: "Passionate about technology, development, and innovation. Possessing professional experience, but seeking my first opportunity in IT.",
-        btnProjects: "View Projects",
-        btnContact: "Contact",
-
-        skillsTitle: "Skills & Technologies",
-        projectsTitle: "Projects",
-        experienceTitle: "Experience",
-        contactTitle: "Contact",
-        footerText: "© 2026 — Developed by Vitor",
-        aboutMe: "About Me",
-        textAboutMe1: "I am a Systems Information student at FIAP School, with an interest in development and technology. Throughout my academic journey, I have participated in various projects that allowed me to apply my knowledge in programming logic, web development, and data analysis.",
-        textAboutMe2: "I am seeking my first opportunity as an IT intern, where I can contribute my skills and learn even more.",
-
-        skilltextSQL: "Database, data modeling, and queries.",
-        skilltextCSS: "Creating modern, responsive, and animated layouts.",
-        skilltextJS: "Programming logic, DOM manipulation, and interactivity.",
-        skilltextJava: "Object-oriented programming, web and mobile development.",
-        skilltextCsharp: "Development of desktop and web applications with .NET.",
-
-        projectsH31: "Purchase Management Project",
-        projectText1: "Web application to manage purchases, with functionalities to add, edit, and remove items.",
-        projectsH32: "Academic Project",
-        projectText2: "Application developed to apply system concepts.",
-
-        exH31: "IT Intern — FIAP School - 2024",
-        exText1: "Support in the development of internal projects and system maintenance.",
-        exH32: "HS Prevent - Fraud Prevention Assistant - 2025",
-        exText2: "Data analysis and identification of fraud patterns.",
-        
-    }
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* modo privado */ } },
 };
 
+const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desktop = matchMedia('(min-width: 861px)');
+if (motionOK) root.classList.add('anim');
 
-const langIcon = langToggle.querySelector("img");
+/* ---------- Menu ---------- */
+const menu = $('.menu');
+const syncMenu = () => { menu.open = desktop.matches; };
+syncMenu();
+desktop.addEventListener('change', syncMenu);
+$$('.nav a').forEach(a => a.addEventListener('click', () => { if (!desktop.matches) menu.open = false; }));
 
-let currentLang = localStorage.getItem("lang") || "pt";
-
-function applyLanguage(lang) {
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[lang] && translations[lang][key]) {
-            el.textContent = translations[lang][key];
-        }
-    });
-
-    langIcon.src = lang === "pt"
-        ? "/assets/Flag_of_Brazil.svg"
-        : "/assets/Flag_of_the_United_States.svg";
-}
-
-applyLanguage(currentLang);
-
-langToggle.addEventListener("click", () => {
-    currentLang = currentLang === "pt" ? "en" : "pt";
-    localStorage.setItem("lang", currentLang);
-    applyLanguage(currentLang);
+/* ---------- Tema ---------- */
+$('#theme-toggle').addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  store.set('theme', next);
 });
 
+/* ---------- Idioma ---------- */
+const en = {
+  'skip': 'Skip to content',
+  'nav.about': 'About', 'nav.services': 'What I do', 'nav.projects': 'Projects', 'nav.contact': 'Contact',
+  'hero.hello': "Hi, I'm",
+  'hero.sub': 'Full Stack Dev. I build websites, APIs and AI agents that run in the daily work of a real operation.',
+  'hero.projects': 'See projects',
+  'about.text': "I'm a second-year Information Systems student at FIAP, and I run IT and AI at ORL360. There I build websites, portals and automations with AI agents that keep the operation running every day. On the back end I work with Java and Spring Boot. On the front end, with React, Angular and Next.js. I like to understand how things work from end to end.",
+  'services.title': 'What <span class="thin">I</span> <span class="accent">do</span>',
+  'svc1.name': 'Websites and landing pages',
+  'svc1.text': 'From layout to deploy: fast, responsive, measured pages, with technical SEO and analytics set up.',
+  'svc2.name': 'Systems and APIs',
+  'svc2.text': 'REST APIs and layered applications with Java and Spring Boot, a relational database and automated tests.',
+  'svc3.name': 'AI agents and automation',
+  'svc3.text': 'Agents that answer on Telegram, carry out tasks and warn you when something goes off track.',
+  'career.title': 'Career <span class="thin">and</span> education',
+  'job1.role': 'IT and AI', 'job1.year': 'Current',
+  'job1.text': 'Websites, portals and automations with AI agents that keep the operation running every day.',
+  'job2.role': 'Fraud Prevention Assistant',
+  'job2.text': 'Document forensics and data analysis to identify fraud patterns.',
+  'edu1.role': 'Information Systems', 'edu1.year': '2025 - present',
+  'edu1.text': "Bachelor's degree, second year. Global Solution and autonomous agent projects.",
+  'edu2.role': 'Technical high school',
+  'edu2.text': 'First grounding in programming logic, web development and business modelling.',
+  'projects.title': 'My <span class="accent">projects</span>',
+  'p1.text': "Pharmacogenomics platform: it crosses the patient's genetic profile with the prescription to avoid drug interactions. Patient app, doctor portal and dashboard, with privacy (LGPD) documentation.",
+  'p2.text': "Care network for elderly people during heat waves. It calculates each person's thermal risk every day, asks on Telegram whether they are well and, with no answer, calls family, a neighbour and a health agent.",
+  'p3.text': 'Assistant that reads ad accounts and answers in plain language, by text or voice. It only observes and reports, never changes a campaign. Covered by 72 tests against real data.',
+  'p4.text': 'Personal finance agent on Telegram. It takes an expense, a receipt, a statement or a voice note, records it, says how much is left to spend per day and sends the monthly dashboard as an image.',
+  'p5.text': 'Landing page for a WhatsApp customer service and CRM platform, with technical SEO, analytics and cookie consent.',
+  'link.video': 'Video', 'link.site': 'Website',
+  'tech.title': 'Technologies', 'tech.front': 'Front end and mobile', 'tech.ai': 'AI and automation', 'tech.tools': 'Tools',
+  'footer.by': 'Built by',
+};
+const i18nEls = $$('[data-i18n], [data-i18n-html]');
+const pt = new Map(i18nEls.map(el => [el, el.dataset.i18nHtml ? el.innerHTML : el.textContent]));
 
+function applyLang(lang) {
+  for (const el of i18nEls) {
+    const html = el.dataset.i18nHtml;
+    const text = lang === 'en' ? en[html || el.dataset.i18n] : pt.get(el);
+    if (text == null) continue;
+    if (html) el.innerHTML = text; else el.textContent = text;
+  }
+  root.lang = lang === 'en' ? 'en' : 'pt-BR';
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  splitWords();
+  update();
+}
 
+const curtain = $('.curtain');
+function setLang(lang) {
+  store.set('lang', lang);
+  if (!motionOK) return applyLang(lang);
+  curtain.firstElementChild.textContent = lang.toUpperCase();
+  curtain.className = 'curtain in';
+  setTimeout(() => { applyLang(lang); curtain.className = 'curtain out'; }, 450);
+  setTimeout(() => { curtain.className = 'curtain'; }, 900);
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-pressed') !== 'true') setLang(b.dataset.lang);
+}));
 
+/* ---------- Palavras que acendem no Sobre ---------- */
+const about = $('.about');
+const aboutText = $('[data-words]');
+let words = [];
+function splitWords() {
+  if (!motionOK) return;
+  words = aboutText.textContent.trim().split(/\s+/).map(w => {
+    const s = document.createElement('span');
+    s.className = 'word';
+    s.textContent = w;
+    return s;
+  });
+  aboutText.replaceChildren(...words.flatMap(s => [s, ' ']));
+}
 
+/* ---------- Reveal ao entrar na tela ---------- */
+if (motionOK) {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  for (const group of ['.title', '.svc-list', '.tech-group', '.contact-grid > *']) {
+    $$(group).forEach((el, i) => { el.dataset.reveal = ''; el.style.setProperty('--i', i % 4); io.observe(el); });
+  }
+}
 
-// Fim do código JavaScript
+/* ---------- Nav ativa ---------- */
+const navLinks = new Map($$('.nav a').map(a => [a.getAttribute('href').slice(1), a]));
+const navIO = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    const a = navLinks.get(e.target.id);
+    if (a) a.setAttribute('aria-current', String(e.isIntersecting));
+  }
+}, { rootMargin: '-45% 0px -45% 0px' });
+navLinks.forEach((_, id) => { const s = document.getElementById(id); if (s) navIO.observe(s); });
+
+/* ---------- Carrossel de projetos pinado (só desktop com ponteiro) ---------- */
+const projects = $('.projects');
+const track = $('.projects-track');
+const canPin = matchMedia('(hover: hover) and (min-width: 861px)');
+let travel = 0;
+function measureProjects() {
+  projects.classList.remove('pinned');
+  travel = motionOK && canPin.matches ? track.scrollWidth - track.clientWidth : 0;
+  if (travel <= 0) return; // os cards cabem na tela: fica o carrossel nativo
+  track.scrollLeft = 0;
+  projects.style.setProperty('--h', `${innerHeight + travel}px`);
+  projects.classList.add('pinned');
+}
+
+/* ---------- Progresso de scroll em variáveis CSS ---------- */
+const timeline = $('.timeline');
+const jobs = $$('.job');
+function update() {
+  const vh = innerHeight;
+  root.classList.toggle('scrolled', scrollY > 40);
+  if (!motionOK) return;
+
+  const ar = about.getBoundingClientRect();
+  const lit = Math.round(clamp(-ar.top / (ar.height - vh)) * 1.2 * words.length);
+  words.forEach((w, i) => w.classList.toggle('on', i < lit));
+
+  const tr = timeline.getBoundingClientRect();
+  timeline.style.setProperty('--grow', clamp((vh * 0.55 - tr.top) / tr.height).toFixed(3));
+  let best = null, bestDist = Infinity;
+  for (const j of jobs) {
+    const r = j.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - vh / 2);
+    if (d < bestDist) { bestDist = d; best = j; }
+  }
+  jobs.forEach(j => j.classList.toggle('active', j === best));
+
+  if (travel > 0) {
+    const p = clamp(-projects.getBoundingClientRect().top / travel);
+    projects.style.setProperty('--x', (p * travel).toFixed(1));
+    projects.style.setProperty('--p', p.toFixed(3));
+  }
+}
+
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { ticking = false; update(); });
+}, { passive: true });
+addEventListener('resize', () => { measureProjects(); update(); });
+
+/* ---------- Início ---------- */
+const saved = store.get('lang');
+const lang = saved === 'pt' || saved === 'en' ? saved : (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+measureProjects();
+applyLang(lang);
+// as fontes mudam a largura dos cards: medir de novo quando carregarem
+document.fonts?.ready.then(() => { measureProjects(); update(); });

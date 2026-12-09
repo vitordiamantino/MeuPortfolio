@@ -1,204 +1,317 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vitor Diamantino | Portfólio</title>
-    <meta name="description" content="Portfólio de Vitor, estudante de Sistemas de Informação focado em tecnologia e desenvolvimento.">
-    <link rel="stylesheet" href="/css/style.css">
-    <script defer src="/js/script.js"></script>
-    <link rel="icon" href="/assets/logo (1).svg" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vitor Diamantino | Dev Full Stack</title>
+  <meta name="description" content="Portfólio de Vitor Diamantino, Dev Full Stack. Sites, APIs em Java e Spring Boot e agentes de IA que rodam no dia a dia de uma operação real.">
+  <link rel="canonical" href="https://vitor-portfolio-three.vercel.app/">
+  <meta name="theme-color" content="#0f172a">
 
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Vitor Diamantino | Dev Full Stack">
+  <meta property="og:description" content="Sites, APIs em Java e Spring Boot e agentes de IA que rodam no dia a dia de uma operação real.">
+  <meta property="og:url" content="https://vitor-portfolio-three.vercel.app/">
+  <meta property="og:image" content="https://vitor-portfolio-three.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vitor Diamantino | Dev Full Stack">
+  <meta name="twitter:description" content="Sites, APIs em Java e Spring Boot e agentes de IA que rodam no dia a dia de uma operação real.">
+  <meta name="twitter:image" content="https://vitor-portfolio-three.vercel.app/assets/og.jpg">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <!-- Tema e marcador de JS antes do primeiro paint, para não piscar. -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      d.dataset.theme = t;
+      d.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/script.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vitor Diamantino",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "url": "https://vitor-portfolio-three.vercel.app/",
+    "image": "https://vitor-portfolio-three.vercel.app/assets/vitor.webp",
+    "email": "mailto:vitorfdiamantino@gmail.com",
+    "worksFor": { "@type": "Organization", "name": "ORL360" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "FIAP" },
+    "knowsAbout": ["Java", "Spring Boot", "React", "Next.js", "Angular", "Ionic", "Python", "Agentes de IA"],
+    "sameAs": [
+      "https://github.com/vitordiamantino",
+      "https://www.linkedin.com/in/vitor-diamantino-/"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
-    <!-- HEADER / HERO -->
-    <header id="home" class="hero">
-    <div class="hero-text">
-        <h1 data-i18n="heroTitle">Vitor Diamantino </h1>
-        <h2 data-i18n="heroSubtitle">Desenvolvedor Full Stack</h2>
-        <p data-i18n="heroText">
-            Apaixonado por tecnologia, desenvolvimento e inovação.
-            Busco minha primeira oportunidade como estagiário em TI.
-        </p>
+  <header class="topbar">
+    <a class="logo" href="#inicio" aria-label="Vitor Diamantino, início">VITOR</a>
 
-        <button id="lang-toggle" class="lang-toggle" aria-label="Change language">
-        <img src="/assets/Flag_of_Brazil.svg" alt="Português" />
-        </button>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
+      <nav class="nav" aria-label="Seções">
+        <a href="#sobre" data-i18n="nav.about">Sobre</a>
+        <a href="#servicos" data-i18n="nav.services">O que eu faço</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+    </details>
 
-
-
-        <nav>
-            <a data-i18n="btnProjects" href="#projects">Ver Projetos</a>
-            <a data-i18n="btnContact" href="#contact">Contato</a>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
-    🌙
-</button>
-
-        </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="theme" id="theme-toggle" aria-label="Alternar tema claro e escuro">
+        <span class="theme-glyph" aria-hidden="true"></span>
+      </button>
     </div>
+  </header>
 
-    <div class="hero-image">
-       <div class="profile-wrapper">
-        <img src="/assets/imgSelfieVitor.jpeg" alt="Foto de Vitor">
-       </div>
-    </div>
-</header>
+  <main id="conteudo">
 
-    <!-- SOBRE MIM -->
-    <section id="about">
-        <h2 data-i18n="aboutMe">Sobre mim</h2>
-        <p data-i18n="textAboutMe1">
-            Sou estudante de <strong>Sistemas de Informação na FIAP School</strong>, 
-            com interesse em desenvolvimento e tecnologia. 
-            Ao longo da minha formação, venho construindo uma base sólida em lógica de programação, 
-            desenvolvimento web e análise de sistemas.
-        </p>
-
-        <p data-i18n="textAboutMe2">
-            Gosto de aprender coisas novas e de entender como a tecnologia 
-            pode resolver problemas reais. Meu objetivo é iniciar minha carreira em TI, 
-            crescer profissionalmente e evoluir constantemente como desenvolvedor.
-        </p>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <p class="hand" data-i18n="hero.hello">Olá, eu sou o</p>
+        <h1>Vitor <span class="accent">Diamantino</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">Dev Full Stack. Construo sites, APIs e agentes de IA que rodam no dia a dia de uma operação real.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projetos" data-i18n="hero.projects">Ver projetos</a>
+          <a class="btn btn-ghost" href="#contato" data-i18n="nav.contact">Contato</a>
+        </div>
+      </div>
+      <div class="hero-visual" id="hero-visual">
+        <img src="/assets/vitor.webp" width="720" height="960" alt="Vitor Diamantino" fetchpriority="high">
+      </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills">
-    <h2 data-i18n="skillsTitle">Skills & Tecnologias</h2>
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+      <div class="about-pin">
+        <h2 class="sr-only" data-i18n="nav.about">Sobre</h2>
+        <p class="about-text" data-words data-i18n="about.text">Sou estudante de Sistemas de Informação na FIAP, no 2º ano, e cuido de TI e IA na ORL360. Lá construo sites, portais e automações com agentes de IA que rodam a operação no dia a dia. No back-end trabalho com Java e Spring Boot. No front-end, com React, Angular e Next.js. Gosto de entender como as coisas funcionam de ponta a ponta.</p>
+      </div>
+    </section>
 
-    <div class="skills-grid">
-        <div class="skill-card" data-skill="html">
-            <h3>SQL</h3>
-            <p data-i18n="skilltextSQL">Banco de dados, modelagem de dados e consultas.</p>
-        </div>
+    <!-- O QUE EU FAÇO -->
+    <section class="services" id="servicos">
+      <h2 class="title" data-i18n-html="services.title">O que <span class="thin">eu</span> <span class="accent">faço</span></h2>
 
-        <div class="skill-card" data-skill="css">
-            <h3>CSS</h3>
-            <p data-i18n="skilltextCSS">Criação de layouts modernos, responsivos e animados.</p>
-        </div>
+      <div class="svc-list">
+        <details class="svc" name="svc" open>
+          <summary>
+            <span class="svc-name" data-i18n="svc1.name">Sites e landing pages</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="svc-body">
+            <p data-i18n="svc1.text">Do layout ao deploy: páginas rápidas, responsivas e medidas, com SEO técnico e analytics configurados.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Next.js</li><li>Vercel</li></ul>
+          </div>
+        </details>
 
-        <div class="skill-card" data-skill="js">
-            <h3>JavaScript</h3>
-            <p data-i18n="skilltextJS">Interatividade, lógica e melhoria da experiência do usuário.</p>
-        </div>
+        <details class="svc" name="svc">
+          <summary>
+            <span class="svc-name" data-i18n="svc2.name">Sistemas e APIs</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="svc-body">
+            <p data-i18n="svc2.text">APIs REST e aplicações em camadas com Java e Spring Boot, banco relacional e testes automatizados.</p>
+            <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>JPA</li><li>SQL</li></ul>
+          </div>
+        </details>
 
-        <div class="skill-card">
-            <h3>Java</h3>
-            <p data-i18n="skilltextJava">Orientação de objetos, lógica de programação e gerenciamento de memória.</p>
-        </div>
+        <details class="svc" name="svc">
+          <summary>
+            <span class="svc-name" data-i18n="svc3.name">Agentes de IA e automação</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="svc-body">
+            <p data-i18n="svc3.text">Agentes que atendem pelo Telegram, executam tarefas e avisam quando algo sai do esperado.</p>
+            <ul class="tags"><li>Python</li><li>Claude Code</li><li>Telegram Bot API</li><li>n8n</li></ul>
+          </div>
+        </details>
+      </div>
+    </section>
 
-           <div class="skill-card">
-            <h3>C#</h3>
-            <p data-i18n="skilltextCsharp">Desenvolvimento de aplicações com .NET e orientação a objetos.</p>
-        </div>
+    <!-- CARREIRA -->
+    <section class="career" id="carreira">
+      <h2 class="title" data-i18n-html="career.title">Carreira <span class="thin">e</span> formação</h2>
 
-    </div>
-</section>
+      <div class="timeline">
+        <span class="timeline-line" aria-hidden="true"></span>
 
+        <article class="job">
+          <div class="job-role">
+            <h3 data-i18n="job1.role">TI e IA</h3>
+            <p class="job-org">ORL360</p>
+          </div>
+          <p class="job-year" data-i18n="job1.year">Atual</p>
+          <p class="job-text" data-i18n="job1.text">Sites, portais e automações com agentes de IA que rodam a operação no dia a dia.</p>
+        </article>
+
+        <article class="job">
+          <div class="job-role">
+            <h3 data-i18n="job2.role">Auxiliar de Prevenção a Fraudes</h3>
+            <p class="job-org">HS Prevent</p>
+          </div>
+          <p class="job-year">2025</p>
+          <p class="job-text" data-i18n="job2.text">Documentoscopia e análise de dados para identificar padrões de fraude.</p>
+        </article>
+
+        <article class="job">
+          <div class="job-role">
+            <h3 data-i18n="edu1.role">Sistemas de Informação</h3>
+            <p class="job-org">FIAP</p>
+          </div>
+          <p class="job-year" data-i18n="edu1.year">2025 - atual</p>
+          <p class="job-text" data-i18n="edu1.text">Bacharelado, 2º ano. Projetos de Global Solution e de agentes autônomos.</p>
+        </article>
+
+        <article class="job">
+          <div class="job-role">
+            <h3 data-i18n="edu2.role">Ensino médio técnico</h3>
+            <p class="job-org">FIAP School</p>
+          </div>
+          <p class="job-year">2022 - 2024</p>
+          <p class="job-text" data-i18n="edu2.text">Primeira base de lógica de programação, desenvolvimento web e modelagem de negócios.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- PROJETOS -->
-   <section id="projects">
-    <h2 data-i18n="projectsTitle">Projetos</h2>
+    <section class="projects" id="projetos">
+      <div class="projects-pin">
+        <header class="projects-head">
+          <h2 class="title" data-i18n-html="projects.title">Meus <span class="accent">projetos</span></h2>
+          <div class="projects-progress" aria-hidden="true"><span></span></div>
+        </header>
 
-    <div class="projects-grid">
-        <article class="project-card">
-            <a href="https://carrinho-compras-duxth0vyx-vitordiamantinos-projects.vercel.app">
-            <img src="/img/capa-site-carrinhoDeCompra.png" alt="Projeto Portfólio">
-            </a>
-            <div class="project-info">
-                <h3 data-i18n="projectsH31">Projeto Pessoal</h3>
-                <p data-i18n="projectText1">Site de carrinho de compras com funcionalidades básicas.</p>
-                <span>HTML • CSS • JavaScript</span>
-                
-        </article>
-
-        <article class="project-card">
-            <a href="https://tupas-tcc-oqeu.vercel.app/" target="_blank">
-            <img src="/img/tupans.png" alt="Projeto Acadêmico">
-            </a>
-            <div class="project-info">
-                <h3 data-i18n="projectsH32">Projeto Acadêmico</h3>
-                <p data-i18n="projectText2">Aplicação desenvolvida para aplicar conceitos de sistemas.</p>
-                <span>React • Tailwind.CSS • Next.js</span>
+        <div class="projects-track" tabindex="0" role="region" aria-label="Projetos">
+          <article class="pcard">
+            <div class="pcard-media pcard-type" aria-hidden="true"><span>Helix</span></div>
+            <div class="pcard-body">
+              <h3>Helix</h3>
+              <p data-i18n="p1.text">Plataforma de farmacogenômica: cruza o perfil genético do paciente com a prescrição para evitar interação medicamentosa. App do paciente, portal do médico e dashboard, com documentação de LGPD.</p>
+              <ul class="tags"><li>React</li><li>Next.js</li><li>Node.js</li></ul>
+              <div class="plinks">
+                <a href="https://github.com/vitordiamantino/helix-app" target="_blank" rel="noopener">GitHub</a>
+              </div>
             </div>
-        </article>
-    </div>
-</section>
+          </article>
 
-
-    <!-- EXPERIÊNCIAS -->
- <section id="experience">
-    <h2 data-i18n="experienceTitle">Experiências</h2>
-
-    <div class="timeline">
-        <div class="timeline-item">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <h3 data-i18n="exH31">Estágio em TI — FIAP School - 2024</h3>
-                <p data-i18n="exText1">
-                    Planejamento de projetos, análise de mercado,
-                    modelagem de negócios e mentoria técnica.
-                </p>
+          <article class="pcard">
+            <div class="pcard-media">
+              <img src="/assets/projects/brisa.webp" width="939" height="528" loading="lazy" alt="Demonstração da Brisa: check-in pelo Telegram com os botões Estou bem e Preciso de ajuda">
             </div>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-dot"></span>
-            <div class="timeline-content">
-                <h3 data-i18n="exH32">HS Prevent - Auxiliar a Prevenção a Fraudes - 2025</h3>
-                <p data-i18n="exText2">Análise de dados e identificação de padrões de fraude.</p>
+            <div class="pcard-body">
+              <h3>Brisa</h3>
+              <p data-i18n="p2.text">Rede de cuidado para idosos em ondas de calor. Calcula o risco térmico de cada pessoa todo dia, pergunta pelo Telegram se ela está bem e, sem resposta, aciona família, vizinho e agente de saúde.</p>
+              <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Telegram</li><li>MQTT</li></ul>
+              <div class="plinks">
+                <a href="https://youtu.be/9WLNrN7aKO8" target="_blank" rel="noopener" data-i18n="link.video">Vídeo</a>
+                <a href="https://github.com/vitordiamantino/brisa-mvp" target="_blank" rel="noopener">GitHub</a>
+              </div>
             </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pcard-media pcard-type" aria-hidden="true"><span>Torre</span></div>
+            <div class="pcard-body">
+              <h3>Torre</h3>
+              <p data-i18n="p3.text">Assistente que lê contas de anúncio e responde em linguagem natural, por texto ou voz. Só observa e informa, nunca altera campanha. Coberto por 72 testes contra dado real.</p>
+              <ul class="tags"><li>Python</li><li>Pydantic AI</li><li>LangGraph</li><li>FastAPI</li><li>n8n</li></ul>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pcard-media pcard-type" aria-hidden="true"><span>IA Financeira</span></div>
+            <div class="pcard-body">
+              <h3>IA Financeira</h3>
+              <p data-i18n="p4.text">Agente financeiro pessoal no Telegram. Recebe gasto, comprovante, extrato ou áudio, lança, diz quanto dá para gastar por dia e manda o painel do mês como imagem.</p>
+              <ul class="tags"><li>Python</li><li>Claude Code</li><li>Telegram</li></ul>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pcard-media">
+              <img src="/assets/projects/chama360.webp" width="1200" height="590" loading="lazy" alt="Página inicial da landing page da CHAMA 360">
+            </div>
+            <div class="pcard-body">
+              <h3>CHAMA 360</h3>
+              <p data-i18n="p5.text">Landing page de uma plataforma de atendimento e CRM para WhatsApp, com SEO técnico, analytics e consentimento de cookies.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
+              <div class="plinks">
+                <a href="https://chama360.vercel.app" target="_blank" rel="noopener" data-i18n="link.site">Site</a>
+                <a href="https://github.com/vitordiamantino/chama360-LandingPage" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-    <!-- CONTATO -->
-   <section id="contact">
-    <h2 data-i18n="contactTitle">Contato</h2>
-
-  <div class="contact-card">
-    <div class="contact-card">
-        <svg viewBox="0 0 24 24" class="icon">
-                <path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.55v-2c-3.2.7-3.88-1.39-3.88-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.72-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.5.11-3.12 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.8 0c2.2-1.5 3.18-1.19 3.18-1.19.63 1.62.23 2.82.11 3.12.74.81 1.18 1.85 1.18 3.11 0 4.43-2.7 5.4-5.28 5.68.41.36.77 1.08.77 2.18v3.23c0 .3.2.65.79.54A11.53 11.53 0 0 0 23.5 12C23.5 5.74 18.27.5 12 .5z"/>
-            </svg>
-            <h3>GitHub</h3>
-            <a href="https://github.com/agenteV" target="_blank">
-                github.com/agenteV
-            </a>
-    </div>
-    
-
-             <div class="contact-card">
-            <svg viewBox="0 0 24 24" class="icon">
-                <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM8.5 8h3.8v2.2h.1c.5-.9 1.8-2.2 3.7-2.2 4 0 4.8 2.6 4.8 6V24h-4v-8.1c0-1.9 0-4.3-2.6-4.3-2.6 0-3 2-3 4.2V24h-4z"/>
-            </svg>
-            <h3>LinkedIn</h3>
-            <a href="https://www.linkedin.com/in/vitor-diamantino-/" target="_blank">
-                linkedin.com/in/vitor-diamantino-/ 
-            </a>
+    <!-- TECNOLOGIAS -->
+    <section class="tech" id="tecnologias">
+      <h2 class="title" data-i18n="tech.title">Tecnologias</h2>
+      <div class="tech-grid">
+        <div class="tech-group">
+          <h3>Back-end</h3>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>JPA</li><li>Node.js</li><li>Python</li><li>SQL</li></ul>
         </div>
-
-        <div class="contact-card">
-            <svg viewBox="0 0 24 24" class="icon">
-                <path d="M2 4h20v16H2zm10 7L4 6h16z"/>
-            </svg>
-            <h3>Email</h3>
-            <p>vitorfdiamantino@gmail.com</p>
+        <div class="tech-group">
+          <h3 data-i18n="tech.front">Front-end e mobile</h3>
+          <ul class="tags"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Angular</li><li>Ionic</li><li>Capacitor</li></ul>
         </div>
-  </div>
+        <div class="tech-group">
+          <h3 data-i18n="tech.ai">IA e automação</h3>
+          <ul class="tags"><li>Claude Code</li><li>Telegram Bot API</li><li>n8n</li><li>Gemini API</li></ul>
+        </div>
+        <div class="tech-group">
+          <h3 data-i18n="tech.tools">Ferramentas</h3>
+          <ul class="tags"><li>Git</li><li>GitHub</li><li>Vercel</li><li>Firebase</li><li>Docker</li><li>Figma</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    
-</section>
-
-
-    <!-- FOOTER -->
-    <footer>
-    <div class="social-icons">
+  <!-- CONTATO -->
+  <footer class="contact" id="contato">
+    <h2 class="title" data-i18n="nav.contact">Contato</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="label">E-mail</p>
+        <a class="big-link" href="mailto:vitorfdiamantino@gmail.com">vitorfdiamantino@gmail.com</a>
+      </div>
+      <ul class="contact-links">
+        <li><a href="https://github.com/vitordiamantino" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/vitor-diamantino-/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p class="sign"><span data-i18n="footer.by">Desenvolvido por</span> <span class="hand">Vitor</span> <span class="year">© 2026</span></p>
     </div>
-    <p data-i18n="footerText">© 2026 — Desenvolvido por Vitor</p>
-</footer>
+  </footer>
 
-<!-- LUZ DO CURSOR -->
-<div class="cursor-light"></div>
+  <div class="curtain" aria-hidden="true"><span></span></div>
 </body>
 </html>
