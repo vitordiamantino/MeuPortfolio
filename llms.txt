@@ -1,0 +1,25 @@
+# Vitor Diamantino
+
+> Portfólio de Vitor Diamantino, desenvolvedor Full Stack. Constrói sites, APIs em Java e Spring Boot e agentes de IA. Estudante de Sistemas de Informação na FIAP (2º ano) e responsável por TI e IA na ORL360.
+
+O site é uma página única em português, com versão em inglês alternada no próprio navegador.
+
+## Seções
+
+- [Sobre](https://vitor-portfolio-three.vercel.app/#sobre): quem é e com o que trabalha
+- [O que eu faço](https://vitor-portfolio-three.vercel.app/#servicos): sites e landing pages, sistemas e APIs, agentes de IA e automação
+- [Carreira e formação](https://vitor-portfolio-three.vercel.app/#carreira): ORL360, HS Prevent, FIAP
+- [Projetos](https://vitor-portfolio-three.vercel.app/#projetos): Helix, Brisa, Torre, IA Financeira, CHAMA 360
+- [Contato](https://vitor-portfolio-three.vercel.app/#contato): e-mail, GitHub e LinkedIn
+
+## Projetos
+
+- [Helix](https://github.com/vitordiamantino/helix-app): plataforma de farmacogenômica (React, Next.js, Node.js)
+- [Brisa](https://github.com/vitordiamantino/brisa-mvp): rede de cuidado para idosos em ondas de calor (Java 21, Spring Boot, Telegram)
+- [CHAMA 360](https://chama360.vercel.app): landing page de plataforma de atendimento para WhatsApp
+
+## Contato
+
+- GitHub: https://github.com/vitordiamantino
+- LinkedIn: https://www.linkedin.com/in/vitor-diamantino-/
+- E-mail: vitorfdiamantino@gmail.com
