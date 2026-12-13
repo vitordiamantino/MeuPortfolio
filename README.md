@@ -22,8 +22,9 @@ Depois abra http://127.0.0.1:4173.
 | `css/style.css` | tokens de cor (tema claro e escuro), tipografia, layout e movimento |
 | `js/script.js` | tema, idioma (tradução para inglês), menu e progresso de scroll |
 | `js/three/stage.js` | palco 3D: um canvas fixo e um renderer; modo leve, loop parado fora da tela e volta para a foto se algo falhar |
-| `js/three/avatar.js` | o avatar (provisório, de primitivas, até o modelo GLB entrar) |
-| `vendor/three/` | three.js 0.187.0 |
+| `js/three/avatar.js` | o avatar: carrega o GLB, pinta por região, põe o cabelo e gira a cabeça no vertex shader |
+| `models/avatar.glb` | modelo "BONECO", de DAPENHA (Sketchfab, CC BY 4.0), simplificado de 164 mil para 26 mil triângulos |
+| `vendor/three/` | three.js 0.187.0 e, em `addons/`, o GLTFLoader |
 | `assets/fonts/` | fontes locais em woff2 (Bricolage Grotesque, Geist, JetBrains Mono, Caveat; licença OFL) |
 | `assets/projects/` | capas dos projetos em WebP |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | arquivos para buscadores e agentes de IA |

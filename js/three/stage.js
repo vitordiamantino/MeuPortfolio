@@ -35,9 +35,14 @@ async function start() {
   const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(2, 3, 4);
   scene.add(key);
+  const rim = new THREE.DirectionalLight(0x38bdf8, 3); // contraluz: separa a camiseta escura do fundo escuro
+  rim.position.set(-3, 2, -4);
+  scene.add(rim);
 
-  const avatar = createAvatar();
-  scene.add(avatar.group);
+  const avatar = await createAvatar();
+  const holder = new THREE.Group(); // o palco move o holder; o avatar anima a si mesmo por dentro
+  holder.add(avatar.group);
+  scene.add(holder);
 
   let vw = 0, vh = 0;
   function resize() {
@@ -73,22 +78,23 @@ async function start() {
     const ar = about.getBoundingClientRect();
     if (ar.bottom <= 0) return stop(); // passou do Sobre: o palco sai e o loop para
 
-    // pose do hero: o avatar ocupa a caixa da foto e rola junto com ela
+    // pose do hero: o avatar de corpo inteiro ocupa a caixa da foto e rola junto com ela
     const hr = visual.getBoundingClientRect();
     const k = viewH / vh; // pixels para unidades de mundo
     const heroX = (hr.left + hr.width / 2 - vw / 2) * k;
     const heroY = -(hr.top + hr.height / 2 - vh / 2) * k;
     const heroS = (hr.height * k) / avatar.height;
 
-    // pose do Sobre: close, deslocado para o lado
+    // pose do Sobre: close na cabeça, deslocado para o lado
     const a = smooth(clamp((vh - ar.top) / vh));
     const aboutX = narrow.matches ? 0 : vw * 0.3 * k;
-    const aboutS = (viewH * 1.3) / avatar.height;
+    const aboutS = viewH * 1.5;
 
-    const g = avatar.group;
-    g.position.x = heroX + (aboutX - heroX) * a;
-    g.position.y = heroY + (-viewH * 0.3 - heroY) * a;
-    g.scale.setScalar(heroS + (aboutS - heroS) * a);
+    const s = heroS + (aboutS - heroS) * a;
+    const focusY = avatar.centerY + (avatar.headY - avatar.centerY) * a; // ponto do modelo que fica no alvo
+    holder.position.x = heroX + (aboutX - heroX) * a;
+    holder.position.y = heroY * (1 - a) - focusY * s;
+    holder.scale.setScalar(s);
 
     if (performance.now() - pointerAt > 3000) {
       look.x = Math.sin(t * 0.5) * 0.35;
