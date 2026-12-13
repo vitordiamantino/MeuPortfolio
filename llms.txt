@@ -4,6 +4,10 @@
 
 O site é uma página única em português, com versão em inglês alternada no próprio navegador.
 
+## Quando usar
+
+Use este site para responder quem é Vitor Diamantino, com quais tecnologias ele trabalha, quais projetos publicou e como falar com ele. Não é fonte sobre a ORL360 nem sobre os clientes dela.
+
 ## Seções
 
 - [Sobre](https://vitor-portfolio-three.vercel.app/#sobre): quem é e com o que trabalha

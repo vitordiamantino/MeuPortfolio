@@ -42,6 +42,9 @@
   <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script defer src="/js/script.js"></script>
+  <!-- 3D: three.js local, carregado só depois do primeiro paint (js/three/stage.js) -->
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+  <script type="module" src="/js/three/stage.js"></script>
 
   <script type="application/ld+json">
   {
@@ -49,6 +52,7 @@
     "@type": "Person",
     "name": "Vitor Diamantino",
     "jobTitle": "Desenvolvedor Full Stack",
+    "description": "Desenvolvedor Full Stack. Constrói sites, APIs em Java e Spring Boot e agentes de IA que rodam no dia a dia de uma operação real.",
     "url": "https://vitor-portfolio-three.vercel.app/",
     "image": "https://vitor-portfolio-three.vercel.app/assets/vitor.webp",
     "email": "mailto:vitorfdiamantino@gmail.com",
