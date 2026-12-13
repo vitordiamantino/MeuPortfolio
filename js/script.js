@@ -60,6 +60,7 @@ const en = {
   'link.video': 'Video', 'link.site': 'Website',
   'tech.title': 'Technologies', 'tech.front': 'Front end and mobile', 'tech.ai': 'AI and automation', 'tech.tools': 'Tools',
   'footer.by': 'Built by',
+  'footer.credit': '3D avatar: <a href="https://sketchfab.com/3d-models/boneco-2dd8e66fe41f4a5090a35cdb320b89bf" target="_blank" rel="noopener">BONECO</a> model by DAPENHA, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Simplified and recoloured.',
 };
 const i18nEls = $$('[data-i18n], [data-i18n-html]');
 const pt = new Map(i18nEls.map(el => [el, el.dataset.i18nHtml ? el.innerHTML : el.textContent]));

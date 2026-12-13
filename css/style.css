@@ -159,6 +159,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-visual::before { top: -12px; left: -12px; border-right: 0; border-bottom: 0; }
 .hero-visual::after { bottom: -12px; right: -12px; border-left: 0; border-top: 0; }
 
+.credit { grid-column: 1 / -1; }
+.credit a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* palco 3D: um canvas fixo atrás do conteúdo; a foto sai quando o primeiro quadro foi desenhado */
+.stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.has-3d .hero-visual { visibility: hidden; }
+@media (min-width: 861px) { .has-3d.anim .about-text { max-width: 56vw; } } /* a coluna da direita fica para o avatar */
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; align-content: center; gap: 2.2rem; }
   .hero-visual { justify-self: start; width: min(62vw, 260px); margin-left: 12px; }
