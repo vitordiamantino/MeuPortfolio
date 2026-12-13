@@ -7,17 +7,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const damp = THREE.MathUtils.damp;
 const NECK = 0.38; // altura do pescoço no modelo; a cabeça gira em torno deste ponto
-const C = {
-  skin: new THREE.Color(0xe8b796),
-  hair: new THREE.Color(0x6b4a2f),
-  shirt: new THREE.Color(0x14161c),
-  shorts: new THREE.Color(0x38bdf8),
-  band: new THREE.Color(0x0e7fb8),
-  shoes: new THREE.Color(0xe5e7eb),
-};
+const PALETTE = { skin: 0xe8b796, hair: 0x6b4a2f, shirt: 0x14161c, shorts: 0x38bdf8, band: 0x0e7fb8, shoes: 0xe5e7eb };
+
+let gltfPromise; // o GLB é baixado uma vez e serve a todos os avatares
+const loadModel = () => (gltfPromise ??= new GLTFLoader().loadAsync('/models/avatar.glb'));
 
 // cor de cada vértice, pela malha de origem e pela posição (x, y, z já no espaço do modelo)
-function colorOf(name, x, y, z) {
+function colorOf(C, name, x, y, z) {
   switch (name) {
     case 'Object_9': return C.skin; // cabeça e braços
     case 'Object_7': return y > -0.18 && Math.abs(x) < 0.25 ? C.shirt : C.skin; // tronco; mãos e pernas
@@ -27,9 +23,11 @@ function colorOf(name, x, y, z) {
   }
 }
 
-export async function createAvatar() {
-  const gltf = await new GLTFLoader().loadAsync('/models/avatar.glb');
+// palette: cores que este avatar troca em relação ao padrão (ex.: { shirt: 0x38bdf8 })
+export async function createAvatar(palette = {}) {
+  const gltf = await loadModel();
   gltf.scene.updateMatrixWorld(true);
+  const C = Object.fromEntries(Object.entries({ ...PALETTE, ...palette }).map(([k, v]) => [k, new THREE.Color(v)]));
 
   const parts = [];
   let eyesGeo = null;
@@ -39,7 +37,7 @@ export async function createAvatar() {
     if (o.name === 'Object_5') { eyesGeo = geo; return; }
     const pos = geo.attributes.position;
     const col = new Float32Array(pos.count * 3);
-    for (let i = 0; i < pos.count; i++) colorOf(o.name, pos.getX(i), pos.getY(i), pos.getZ(i)).toArray(col, i * 3);
+    for (let i = 0; i < pos.count; i++) colorOf(C, o.name, pos.getX(i), pos.getY(i), pos.getZ(i)).toArray(col, i * 3);
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'color'].includes(k)) geo.deleteAttribute(k);
     parts.push(geo);
