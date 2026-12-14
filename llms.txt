@@ -19,7 +19,7 @@ Use este site para responder quem é Vitor Diamantino, com quais tecnologias ele
 
 ## Projetos
 
-- [Helix](https://github.com/vitordiamantino/helix-app): plataforma de farmacogenômica (React, Next.js, Node.js)
+- [Helix](https://github.com/vitordiamantino/helix-app): plataforma de farmacogenômica (React, Next.js, Node.js). Demonstração acadêmica com dados fictícios: https://helix-app-sooty.vercel.app
 - [Brisa](https://github.com/vitordiamantino/brisa-mvp): rede de cuidado para idosos em ondas de calor (Java 21, Spring Boot, Telegram)
 - [CHAMA 360](https://chama360.vercel.app): landing page de plataforma de atendimento para WhatsApp
 
