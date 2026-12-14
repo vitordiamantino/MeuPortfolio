@@ -164,7 +164,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* palco 3D: um canvas fixo atrás do conteúdo; a foto sai quando o primeiro quadro foi desenhado */
 .stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.has-3d .hero-visual { visibility: hidden; }
+.has-3d .hero-visual, .wait-3d .hero-visual { visibility: hidden; }
 @media (min-width: 861px) { .has-3d.anim .about-text { max-width: 56vw; } } /* a coluna da direita fica para o avatar */
 
 @media (max-width: 860px) {
