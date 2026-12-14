@@ -154,7 +154,7 @@ async function start() {
   canvas.addEventListener('webglcontextlost', () => {
     removeEventListener('scroll', play);
     stop();
-    root.classList.remove('has-3d');
+    root.classList.remove('has-3d', 'wait-3d');
   });
 
   document.body.append(canvas);
@@ -181,5 +181,5 @@ async function start() {
 if (visual && about && !matchMedia('(prefers-reduced-motion: reduce)').matches && hasWebGL()) {
   // depois do primeiro paint: o 3D nunca atrasa o texto
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200));
-  idle(() => start().catch(() => root.classList.remove('has-3d')));
+  idle(() => start().catch(() => root.classList.remove('has-3d', 'wait-3d')));
 }

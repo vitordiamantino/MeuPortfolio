@@ -57,7 +57,6 @@ const en = {
   'projects.title': 'My <span class="accent">projects</span>',
   'p1.text': "Pharmacogenomics platform: it crosses the patient's genetic profile with the prescription to avoid drug interactions. Patient app, doctor portal and dashboard, with privacy (LGPD) documentation.",
   'p2.text': "Care network for elderly people during heat waves. It calculates each person's thermal risk every day, asks on Telegram whether they are well and, with no answer, calls family, a neighbour and a health agent.",
-  'p3.text': 'Assistant that reads ad accounts and answers in plain language, by text or voice. It only observes and reports, never changes a campaign. Covered by 72 tests against real data.',
   'p4.text': 'Personal finance agent on Telegram. It takes an expense, a receipt, a statement or a voice note, records it, says how much is left to spend per day and sends the monthly dashboard as an image.',
   'p5.text': 'Landing page for a WhatsApp customer service and CRM platform, with technical SEO, analytics and cookie consent.',
   'link.video': 'Video', 'link.site': 'Website',

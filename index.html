@@ -35,6 +35,13 @@
       }
       d.dataset.theme = t;
       d.classList.add('js');
+      // 3D vai rodar: a foto de reserva já nasce escondida, para não piscar antes do avatar.
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2')) {
+          d.classList.add('wait-3d');
+          setTimeout(function () { if (!d.classList.contains('has-3d')) d.classList.remove('wait-3d'); }, 8000);
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -254,15 +261,6 @@
           </article>
 
           <article class="pcard">
-            <div class="pcard-media pcard-type" aria-hidden="true"><span>Torre</span></div>
-            <div class="pcard-body">
-              <h3>Torre</h3>
-              <p data-i18n="p3.text">Assistente que lê contas de anúncio e responde em linguagem natural, por texto ou voz. Só observa e informa, nunca altera campanha. Coberto por 72 testes contra dado real.</p>
-              <ul class="tags"><li>Python</li><li>Pydantic AI</li><li>LangGraph</li><li>FastAPI</li><li>n8n</li></ul>
-            </div>
-          </article>
-
-          <article class="pcard">
             <div class="pcard-media">
               <img src="/assets/projects/ia-financeira.webp" width="1200" height="675" loading="lazy" alt="Ícone da IA Financeira: gráfico de barras em alta e uma moeda de real">
             </div>
@@ -300,7 +298,7 @@
           <h3 data-i18n="duel.code">Código</h3>
           <dl>
             <div><dd data-count>32</dd><dt data-i18n="duel.repos">repositórios públicos no GitHub</dt></div>
-            <div><dd data-count>5</dd><dt data-i18n="duel.projects">projetos neste portfólio</dt></div>
+            <div><dd data-count>4</dd><dt data-i18n="duel.projects">projetos neste portfólio</dt></div>
           </dl>
         </div>
         <div class="duel-stage" id="duel-stage" aria-hidden="true"></div>
