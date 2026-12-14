@@ -29,10 +29,10 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f9fafb;
-  --bg-deep: #eef2f7;
-  --surface: #ffffff;
-  --text: #020617;
+  --bg: #f1f4f8;
+  --bg-deep: #e6ebf2;
+  --surface: #f9fafb;
+  --text: #0f172a;
   --muted: #475569;
   --accent: #0369a1;
   --on-accent: #ffffff;
@@ -246,6 +246,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pcard-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s var(--ease); }
 .pcard-type { display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--bg-deep)), var(--bg-deep)); }
 .pcard-type span { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; color: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+.pcard-brand { display: flex; align-items: center; justify-content: center; gap: .9rem; background: var(--brand); }
+.pcard-brand img { width: auto; height: 38%; }
+.pcard-brand span { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; color: #fff; }
 .pcard-body { display: flex; flex-direction: column; gap: .9rem; padding: 1.3rem 1.4rem 1.5rem; flex: 1; }
 .pcard h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -.02em; }
 .pcard p { color: var(--muted); font-size: .95rem; }
@@ -308,8 +311,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .sign { justify-self: start; text-align: left; }
 }
 
+/* Troca de tema: fusão lenta entre o claro e o escuro, em vez de salto. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; animation-timing-function: ease; }
+
 /* ---------- Cortina de idioma ---------- */
-.curtain { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); clip-path: inset(100% 0 0 0); pointer-events: none; visibility: hidden; }
+.curtain { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg-deep); color: var(--accent); clip-path: inset(100% 0 0 0); pointer-events: none; visibility: hidden; }
 .curtain span { font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 22vw, 20rem); letter-spacing: -.05em; }
 .curtain.in, .curtain.out { visibility: visible; transition: clip-path .42s cubic-bezier(.76, 0, .24, 1); }
 .curtain.in { clip-path: inset(0); }

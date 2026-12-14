@@ -23,7 +23,8 @@ $$('.nav a').forEach(a => a.addEventListener('click', () => { if (!desktop.match
 /* ---------- Tema ---------- */
 $('#theme-toggle').addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-  root.dataset.theme = next;
+  const swap = () => { root.dataset.theme = next; };
+  if (motionOK && document.startViewTransition) document.startViewTransition(swap); else swap();
   store.set('theme', next);
 });
 
