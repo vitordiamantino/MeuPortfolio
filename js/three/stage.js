@@ -56,11 +56,12 @@ async function start() {
 
   // olhar: segue o ponteiro; sem ponteiro (toque), balança sozinho
   const look = { x: 0, y: 0 };
+  const pointer = { x: 0, y: 0 };
   let pointerAt = -Infinity;
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    look.x = (e.clientX / vw) * 2 - 1;
-    look.y = (e.clientY / vh) * 2 - 1;
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
     pointerAt = performance.now();
   }, { passive: true });
 
@@ -108,6 +109,12 @@ async function start() {
       if (performance.now() - pointerAt > 3000) {
         look.x = Math.sin(t * 0.5) * 0.35;
         look.y = 0;
+      } else {
+        // onde a cabeça está na tela agora; meia altura de tela de distância já é o giro máximo
+        const headX = vw / 2 + holder.position.x / k;
+        const headY = vh / 2 - (holder.position.y + avatar.headY * s) / k;
+        look.x = clamp((pointer.x - headX) / (vh * 0.5), -1, 1);
+        look.y = clamp((pointer.y - headY) / (vh * 0.5), -1, 1);
       }
       avatar.update(dt, t, look);
     }

@@ -45,6 +45,8 @@ const en = {
   'career.title': 'Career <span class="thin">and</span> education',
   'job1.role': 'IT and AI', 'job1.year': 'Current',
   'job1.text': 'Websites, portals and automations with AI agents that keep the operation running every day.',
+  'job3.role': 'IT and AI',
+  'job3.text': "Building websites and web systems for the company's clients.",
   'job2.role': 'Fraud Prevention Assistant',
   'job2.text': 'Document forensics and data analysis to identify fraud patterns.',
   'edu1.role': 'Information Systems', 'edu1.year': '2025 - present',
