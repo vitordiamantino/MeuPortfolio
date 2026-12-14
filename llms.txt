@@ -12,8 +12,9 @@ Use este site para responder quem é Vitor Diamantino, com quais tecnologias ele
 
 - [Sobre](https://vitor-portfolio-three.vercel.app/#sobre): quem é e com o que trabalha
 - [O que eu faço](https://vitor-portfolio-three.vercel.app/#servicos): sites e landing pages, sistemas e APIs, agentes de IA e automação
-- [Carreira e formação](https://vitor-portfolio-three.vercel.app/#carreira): ORL360, HS Prevent, FIAP
+- [Carreira e formação](https://vitor-portfolio-three.vercel.app/#carreira): ORL360, HeatUp, HS Prevent, FIAP
 - [Projetos](https://vitor-portfolio-three.vercel.app/#projetos): Helix, Brisa, Torre, IA Financeira, CHAMA 360
+- [Código × agentes de IA](https://vitor-portfolio-three.vercel.app/#numeros): números de repositórios, projetos, testes e agentes
 - [Contato](https://vitor-portfolio-three.vercel.app/#contato): e-mail, GitHub e LinkedIn
 
 ## Projetos

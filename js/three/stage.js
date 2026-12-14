@@ -56,11 +56,12 @@ async function start() {
 
   // olhar: segue o ponteiro; sem ponteiro (toque), balança sozinho
   const look = { x: 0, y: 0 };
+  const pointer = { x: 0, y: 0 };
   let pointerAt = -Infinity;
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    look.x = (e.clientX / vw) * 2 - 1;
-    look.y = (e.clientY / vh) * 2 - 1;
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
     pointerAt = performance.now();
   }, { passive: true });
 
@@ -68,43 +69,68 @@ async function start() {
   timer.connect(document);
   let acc = 0, shown = false;
 
+  // cenas ancoradas: cada uma ocupa a caixa de um elemento da página e rola junto com ele
+  const anchored = [];
+  const inView = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < vh; };
+  const anyVisible = () => about.getBoundingClientRect().bottom > 0 || anchored.some(sc => inView(sc.anchor));
+
   function frame() {
     timer.update();
     acc += timer.getDelta();
     if (acc < frameMin) return;
     const dt = Math.min(acc, 0.1), t = timer.getElapsed();
     acc = 0;
+    if (!anyVisible()) return stop(); // nenhuma cena na tela: o palco sai e o loop para
 
-    const ar = about.getBoundingClientRect();
-    if (ar.bottom <= 0) return stop(); // passou do Sobre: o palco sai e o loop para
-
-    // pose do hero: o avatar de corpo inteiro ocupa a caixa da foto e rola junto com ela
-    const hr = visual.getBoundingClientRect();
     const k = viewH / vh; // pixels para unidades de mundo
-    const heroX = (hr.left + hr.width / 2 - vw / 2) * k;
-    const heroY = -(hr.top + hr.height / 2 - vh / 2) * k;
-    const heroS = (hr.height * k) / avatar.height;
+    const ar = about.getBoundingClientRect();
+    const heroOn = ar.bottom > 0;
+    let a = 0;
+    holder.visible = heroOn;
+    if (heroOn) {
+      // pose do hero: o avatar de corpo inteiro ocupa a caixa da foto e rola junto com ela
+      const hr = visual.getBoundingClientRect();
+      const heroX = (hr.left + hr.width / 2 - vw / 2) * k;
+      const heroY = -(hr.top + hr.height / 2 - vh / 2) * k;
+      const heroS = (hr.height * k) / avatar.height;
 
-    // pose do Sobre: close na cabeça, deslocado para o lado
-    const a = smooth(clamp((vh - ar.top) / vh));
-    const aboutX = narrow.matches ? 0 : vw * 0.3 * k;
-    const aboutS = viewH * 1.5;
+      // pose do Sobre: close na cabeça, deslocado para o lado; no fim do Sobre sai pela direita
+      a = smooth(clamp((vh - ar.top) / vh));
+      const aboutX = narrow.matches ? 0 : vw * 0.3 * k;
+      const aboutS = viewH * 1.5;
 
-    const s = heroS + (aboutS - heroS) * a;
-    const focusY = avatar.centerY + (avatar.headY - avatar.centerY) * a; // ponto do modelo que fica no alvo
-    holder.position.x = heroX + (aboutX - heroX) * a;
-    holder.position.y = heroY * (1 - a) - focusY * s;
-    holder.scale.setScalar(s);
+      const s = heroS + (aboutS - heroS) * a;
+      const focusY = avatar.centerY + (avatar.headY - avatar.centerY) * a; // ponto do modelo que fica no alvo
+      const exit = smooth(clamp((1 - ar.bottom / vh) * 2)); // some antes de a próxima seção chegar ao meio da tela
+      holder.position.x = heroX + (aboutX - heroX) * a + exit * vw * 0.6 * k;
+      holder.position.y = heroY * (1 - a) - focusY * s;
+      holder.scale.setScalar(s);
 
-    if (performance.now() - pointerAt > 3000) {
-      look.x = Math.sin(t * 0.5) * 0.35;
-      look.y = 0;
+      if (performance.now() - pointerAt > 3000) {
+        look.x = Math.sin(t * 0.5) * 0.35;
+        look.y = 0;
+      } else {
+        // onde a cabeça está na tela agora; meia altura de tela de distância já é o giro máximo
+        const headX = vw / 2 + holder.position.x / k;
+        const headY = vh / 2 - (holder.position.y + avatar.headY * s) / k;
+        look.x = clamp((pointer.x - headX) / (vh * 0.5), -1, 1);
+        look.y = clamp((pointer.y - headY) / (vh * 0.5), -1, 1);
+      }
+      avatar.update(dt, t, look);
     }
-    avatar.update(dt, t, look);
 
-    // some no fim do Sobre; no celular ficaria atrás do texto, então sai antes
-    const out = clamp(ar.bottom / vh);
-    canvas.style.opacity = (out * (narrow.matches ? 1 - a : 1)).toFixed(3);
+    for (const sc of anchored) {
+      const r = sc.anchor.getBoundingClientRect();
+      sc.group.visible = r.height > 0 && r.bottom > 0 && r.top < vh;
+      if (!sc.group.visible) continue;
+      const s = Math.min(r.height / sc.height, r.width / sc.width) * k; // cabe na caixa pela altura e pela largura
+      sc.group.position.set((r.left + r.width / 2 - vw / 2) * k, -(r.top + r.height / 2 - vh / 2) * k - sc.centerY * s, 0);
+      sc.group.scale.setScalar(s);
+      sc.update(dt, t, clamp((vh - r.top) / (vh * 0.6))); // 0 ao apontar na base da tela, 1 já bem dentro
+    }
+
+    // no celular o avatar do hero ficaria atrás do texto do Sobre, então some ao entrar nele
+    canvas.style.opacity = heroOn && narrow.matches ? (1 - a).toFixed(3) : 1;
     renderer.render(scene, camera);
 
     if (!shown) { shown = true; root.classList.add('has-3d'); }
@@ -112,7 +138,7 @@ async function start() {
 
   let running = false;
   function play() {
-    if (running || about.getBoundingClientRect().bottom <= 0) return;
+    if (running || !anyVisible()) return;
     running = true;
     canvas.hidden = false;
     renderer.setAnimationLoop(frame);
@@ -133,6 +159,23 @@ async function start() {
 
   document.body.append(canvas);
   play();
+
+  // as outras cenas carregam depois, sem atrasar o hero; se uma falhar, a seção fica só com o texto
+  const extra = [
+    ['svc-stage', './desk.js', !narrow.matches], // no celular não há coluna livre para a mesa
+    ['duel-stage', './duel.js', true],
+  ];
+  for (const [id, file, wanted] of extra) {
+    const anchor = document.getElementById(id);
+    if (!anchor || !wanted) continue;
+    import(file).then(m => m.create()).then(sc => {
+      sc.anchor = anchor;
+      sc.group.visible = false;
+      scene.add(sc.group);
+      anchored.push(sc);
+      play();
+    }).catch(() => {});
+  }
 }
 
 if (visual && about && !matchMedia('(prefers-reduced-motion: reduce)').matches && hasWebGL()) {

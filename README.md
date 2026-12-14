@@ -23,6 +23,8 @@ Depois abra http://127.0.0.1:4173.
 | `js/script.js` | tema, idioma (tradução para inglês), menu e progresso de scroll |
 | `js/three/stage.js` | palco 3D: um canvas fixo e um renderer; modo leve, loop parado fora da tela e volta para a foto se algo falhar |
 | `js/three/avatar.js` | o avatar: carrega o GLB, pinta por região, põe o cabelo e gira a cabeça no vertex shader |
+| `js/three/desk.js` | cena da mesa em "O que eu faço" (só desktop): avatar na poltrona e monitor com código rolando |
+| `js/three/duel.js` | cena "Código × agentes de IA": o avatar e um robô (desenho próprio, de primitivas) num cabo de guerra de blocos |
 | `models/avatar.glb` | modelo "BONECO", de DAPENHA (Sketchfab, CC BY 4.0), simplificado de 164 mil para 26 mil triângulos |
 | `vendor/three/` | three.js 0.187.0 e, em `addons/`, o GLTFLoader |
 | `assets/fonts/` | fontes locais em woff2 (Bricolage Grotesque, Geist, JetBrains Mono, Caveat; licença OFL) |

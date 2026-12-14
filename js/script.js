@@ -45,6 +45,8 @@ const en = {
   'career.title': 'Career <span class="thin">and</span> education',
   'job1.role': 'IT and AI', 'job1.year': 'Current',
   'job1.text': 'Websites, portals and automations with AI agents that keep the operation running every day.',
+  'job3.role': 'IT and AI',
+  'job3.text': "Building websites and web systems for the company's clients.",
   'job2.role': 'Fraud Prevention Assistant',
   'job2.text': 'Document forensics and data analysis to identify fraud patterns.',
   'edu1.role': 'Information Systems', 'edu1.year': '2025 - present',
@@ -58,6 +60,11 @@ const en = {
   'p4.text': 'Personal finance agent on Telegram. It takes an expense, a receipt, a statement or a voice note, records it, says how much is left to spend per day and sends the monthly dashboard as an image.',
   'p5.text': 'Landing page for a WhatsApp customer service and CRM platform, with technical SEO, analytics and cookie consent.',
   'link.video': 'Video', 'link.site': 'Website',
+  'duel.title': 'Code <span class="thin">×</span> <span class="accent">AI agents</span>',
+  'duel.lead': 'Half of my work is writing code. The other half is putting AI agents to work with it.',
+  'duel.code': 'Code', 'duel.agents': 'AI agents',
+  'duel.repos': 'public repositories on GitHub', 'duel.projects': 'projects in this portfolio',
+  'duel.tests': 'tests covering the Torre agent', 'duel.built': 'agents built: Torre and IA Financeira',
   'tech.title': 'Technologies', 'tech.front': 'Front end and mobile', 'tech.ai': 'AI and automation', 'tech.tools': 'Tools',
   'footer.by': 'Built by',
   'footer.credit': '3D avatar: <a href="https://sketchfab.com/3d-models/boneco-2dd8e66fe41f4a5090a35cdb320b89bf" target="_blank" rel="noopener">BONECO</a> model by DAPENHA, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Simplified and recoloured.',
@@ -111,9 +118,27 @@ if (motionOK) {
   const io = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { threshold: 0.15 });
-  for (const group of ['.title', '.svc-list', '.tech-group', '.contact-grid > *']) {
+  for (const group of ['.title', '.svc-list', '.duel-side', '.tech-group', '.contact-grid > *']) {
     $$(group).forEach((el, i) => { el.dataset.reveal = ''; el.style.setProperty('--i', i % 4); io.observe(el); });
   }
+}
+
+/* ---------- Contadores: sobem de 0 ao valor quando entram na tela ---------- */
+if (motionOK) {
+  const countIO = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      countIO.unobserve(e.target);
+      const el = e.target, end = Number(el.textContent), t0 = performance.now();
+      const tick = now => {
+        const p = clamp((now - t0) / 1200);
+        el.textContent = Math.round(end * (1 - (1 - p) ** 3));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+  $$('[data-count]').forEach(el => countIO.observe(el));
 }
 
 /* ---------- Nav ativa ---------- */

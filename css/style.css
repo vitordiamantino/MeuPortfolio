@@ -198,6 +198,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .svc-body { padding: 0 1.5rem 1.5rem; }
 .svc-body p { color: var(--muted); max-width: 52ch; margin-bottom: 1rem; }
 
+/* caixa da cena da mesa: só existe no desktop e com o 3D no ar, embaixo do título */
+.svc-stage { display: none; }
+@media (min-width: 861px) {
+  .has-3d .services .title { position: static; }
+  .has-3d .svc-stage { display: block; grid-column: 1; grid-row: 2; height: clamp(260px, 42vh, 400px); }
+  .has-3d .svc-list { grid-column: 2; grid-row: 1 / span 2; }
+}
+
 @media (max-width: 860px) {
   .services { grid-template-columns: 1fr; padding-block: 5rem; }
   .services .title { position: static; }
@@ -249,6 +257,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .projects.pinned .projects-pin { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-top: var(--bar); }
 .projects.pinned .projects-track { overflow: visible; scroll-snap-type: none; width: max-content; transform: translate3d(calc(var(--x, 0) * -1px), 0, 0); will-change: transform; }
 .projects.pinned .projects-progress { display: block; }
+
+/* ---------- Código × agentes de IA ---------- */
+.duel { padding: 7rem var(--pad); }
+.duel-lead { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 44ch; margin-top: 1.2rem; }
+.duel-grid { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.duel-stage { display: none; }
+.duel-side h3 { font-family: var(--mono); font-weight: 400; font-size: .82rem; color: var(--muted); margin-bottom: 1rem; }
+.duel-side dl { display: grid; gap: 1.6rem; }
+.duel-side dd { font-family: var(--display); font-weight: 800; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.duel-right dd { color: var(--accent); }
+.duel-side dt { color: var(--muted); max-width: 22ch; margin-top: .3rem; }
+/* com o 3D no ar, abre-se a caixa da cena: no meio (desktop) ou em cima (celular) */
+.has-3d .duel-stage { display: block; height: clamp(220px, 46vh, 420px); }
+@media (min-width: 861px) {
+  .has-3d .duel-grid { grid-template-columns: 1fr minmax(360px, 1.5fr) 1fr; }
+  .has-3d .duel-right { text-align: right; }
+  .has-3d .duel-right dt { margin-left: auto; }
+}
+@media (max-width: 860px) {
+  .duel { padding-block: 5rem; }
+  .has-3d .duel-stage { grid-column: 1 / -1; grid-row: 1; height: 230px; }
+}
 
 /* ---------- Tecnologias ---------- */
 .tech { padding: 7rem var(--pad); }
