@@ -59,6 +59,7 @@ const en = {
   'p2.text': "Care network for elderly people during heat waves. It calculates each person's thermal risk every day, asks on Telegram whether they are well and, with no answer, calls family, a neighbour and a health agent.",
   'p4.text': 'Personal finance agent on Telegram. It takes an expense, a receipt, a statement or a voice note, records it, says how much is left to spend per day and sends the monthly dashboard as an image.',
   'p5.text': 'Landing page for a WhatsApp customer service and CRM platform, with technical SEO, analytics and cookie consent.',
+  'p6.text': 'Personal finance tracker with a dashboard: transactions, a budget per category and numbers computed in SQL. It has 27 tests against a real Postgres and a demo account to try it without signing up.',
   'link.video': 'Video', 'link.site': 'Website',
   'duel.title': 'Code <span class="thin">×</span> <span class="accent">AI agents</span>',
   'duel.lead': 'Half of my work is writing code. The other half is putting AI agents to work with it.',
