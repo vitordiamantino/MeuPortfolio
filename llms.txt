@@ -13,12 +13,13 @@ Use este site para responder quem é Vitor Diamantino, com quais tecnologias ele
 - [Sobre](https://vitor-portfolio-three.vercel.app/#sobre): quem é e com o que trabalha
 - [O que eu faço](https://vitor-portfolio-three.vercel.app/#servicos): sites e landing pages, sistemas e APIs, agentes de IA e automação
 - [Carreira e formação](https://vitor-portfolio-three.vercel.app/#carreira): HeatUp, ORL360, HS Prevent, FIAP
-- [Projetos](https://vitor-portfolio-three.vercel.app/#projetos): Helix, Brisa, IA Financeira, CHAMA 360
+- [Projetos](https://vitor-portfolio-three.vercel.app/#projetos): Tostão, Helix, Brisa, IA Financeira, CHAMA 360
 - [Código × agentes de IA](https://vitor-portfolio-three.vercel.app/#numeros): números de repositórios, projetos, testes e agentes
 - [Contato](https://vitor-portfolio-three.vercel.app/#contato): e-mail, GitHub e LinkedIn
 
 ## Projetos
 
+- [Tostão](https://github.com/vitordiamantino/controle-financeiro): controle financeiro com dashboard (Java 21, Spring Boot, PostgreSQL, React). Demonstração com dados fictícios: https://controle-financeiro-olive-six.vercel.app
 - [Helix](https://github.com/vitordiamantino/helix-app): plataforma de farmacogenômica (React, Next.js, Node.js). Demonstração acadêmica com dados fictícios: https://helix-app-sooty.vercel.app
 - [Brisa](https://github.com/vitordiamantino/brisa-mvp): rede de cuidado para idosos em ondas de calor (Java 21, Spring Boot, Telegram)
 - [CHAMA 360](https://chama360.vercel.app): landing page de plataforma de atendimento para WhatsApp
